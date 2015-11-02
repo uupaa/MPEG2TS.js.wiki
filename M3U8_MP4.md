@@ -210,7 +210,7 @@ mpegts, h264 と aac が利用可能な事を確認します。これらが利�
 以下は、Mirrativ の HLS ストリームを mp4 に録画する例です。URL は適時変更してください
 
 ```sh
-$ ffmpeg -i https://wowza-edge0004.mirrativ.com:443/liveedge/3a3187a9d2cbf0ce5d8dfe555a6d1bfb9de06cfbfff6034643e3b1655af0a7d1/playlist.m3u8 -movflags faststart -c copy -bsf:a aac_adtstoasc rec.mp4
+$ ffmpeg -i https://wowza-edge0004.example.com:443/stream/xxx/playlist.m3u8 -movflags faststart -c copy -bsf:a aac_adtstoasc rec.mp4
 ```
 
 ### 映像と音声を分離する
@@ -232,32 +232,25 @@ mediainfo media.mp4 > media.info
 ```
 
 
-
-
-
-### HLS のストリーミングを試す
-
-1. mediastreamsegmenter が無い場合は以下からダウンロードする
-    - https://developer.apple.com/streaming/ の Downloads から(要Apple Developer ID)
-
-
-```sh
-
-mediafilesegmenter -b http://localhost:8080/Mirrativ.com/newWebPlayer/stream -f ./stream media.mp4
-
-
-```
-
-
 ### HLS のストリーミングを試す
 
 ```
-ffmpeg -i media.mp4 -vcodec libx264
- -b:v 519k -s 768x432 -acodec libfaac
- -b:a 63.4k -ar 44100 -flags +loop-global_heade
- -map 0 -bsf h264_mp4toannexb -f segment
- -segment_format mpegts -segment_time 5
- -segment_list index.m3u8 test%03d.ts
+ffmpeg
+    -i media.mp4
+    -vcodec libx264
+    -b:v 519k
+    -s 768x432
+    -acodec libfaac
+    -b:a 63.4k
+    -ar 44100
+    -flags +loop-global_heade
+    -map 0
+    -bsf h264_mp4toannexb
+    -f segment
+    -segment_format mpegts
+    -segment_time 5
+    -segment_list index.m3u8
+    test%03d.ts
 ```
 
 ```
