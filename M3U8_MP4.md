@@ -1,8 +1,8 @@
-# m3u8 を mp4 に録画し、mp4 から m3u8 を生成する方法について
+## m3u8 を mp4 に録画し、mp4 から m3u8 を生成する方法について
 
 Mac で ffmpeg を使い HLS のストリーム(playlist.m3u8)を MP4 に保存し、逆に MP4 から m3u8 を生成する方法について説明します。
 
-## ffmpeg で aac を使えるようにインストールする
+### ffmpeg で aac を使えるようにインストールする
 
 ffmpeg で aac が利用できるように以下のオプションを付けてインストールしてください。既にインストール済みの場合は `brew uninstall ffmpeg` の後に再インストールします。
 
@@ -10,7 +10,7 @@ ffmpeg で aac が利用できるように以下のオプションを付けて�
 $ brew install ffmpeg --with-fdk-aac --with-libvo-aacenc
 ```
 
-## ファイルの情報を見る
+### ファイルの情報を見る
 
 ffprobe コマンドでファイルの情報を見ることができます。
 
@@ -117,7 +117,7 @@ $ mediainfo media.mp4
 ```
 
 
-## ffmpeg options
+### ffmpeg options
 
 今回利用する ffmpeg の主要なオプションは以下の通りです。
 
@@ -143,7 +143,7 @@ $ mediainfo media.mp4
     - -an オーディオをカットします。映像だけを取り出します
     - -acodec 音声コーデックを指定します。指定しない場合は入力ファイルと同じコーデックになります
 
-## ffmpeg がサポートしている format と codec を確認する
+### ffmpeg がサポートしている format と codec を確認する
 
 `$ ffmpeg -formats` や `$ ffmpeg -codecs` で利用可能なフォーマットとコーデックを確認できます。
 
@@ -200,7 +200,7 @@ Codecs:
 mpegts, h264 と aac が利用可能な事を確認します。これらが利用できないと m3u8 ⇔ mp4 は失敗します。
 
 
-## HLSのストリーム を mp4 に保存する
+### HLSのストリーム を mp4 に保存する
 
 以下のコマンドで、HLS のストリームを mp4 に直接録画できます。
 
@@ -213,7 +213,7 @@ mpegts, h264 と aac が利用可能な事を確認します。これらが利�
 $ ffmpeg -i https://wowza-edge0004.mirrativ.com:443/liveedge/3a3187a9d2cbf0ce5d8dfe555a6d1bfb9de06cfbfff6034643e3b1655af0a7d1/playlist.m3u8 -movflags faststart -c copy -bsf:a aac_adtstoasc rec.mp4
 ```
 
-## 映像と音声を分離する
+### 映像と音声を分離する
 
 以下のコマンドを使い、rec.mp4 の映像と音声を別々のファイル(audio.m4a, video.mp4)に分離します。
 
@@ -235,7 +235,7 @@ mediainfo media.mp4 > media.info
 
 
 
-## HLS のストリーミングを試す
+### HLS のストリーミングを試す
 
 1. mediastreamsegmenter が無い場合は以下からダウンロードする
     - https://developer.apple.com/streaming/ の Downloads から(要Apple Developer ID)
@@ -249,7 +249,7 @@ mediafilesegmenter -b http://localhost:8080/Mirrativ.com/newWebPlayer/stream -f 
 ```
 
 
-## HLS のストリーミングを試す
+### HLS のストリーミングを試す
 
 ```
 ffmpeg -i media.mp4 -vcodec libx264
