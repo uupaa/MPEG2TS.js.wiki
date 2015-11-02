@@ -52,10 +52,12 @@ ADRESS  0  1  2  3  4  5  6  7  8  9  A  B  C  D  E  F
 >                                  ~~~~  -> 4  continuity_counter
 > ```
 
-- このパケットは PAT と呼ばれます。
+- PID が 0x0000 なので、このパケットは PAT と呼ばれます。
 - 先頭の1byteは sync_byte です。この値は常に 0x47 になります。
 - MPEG-2 TS における PID は、コンテキスト依存のキーワードです。注意深くそれが何を示すものか確認する必要があります。
-    - PAT の PID は常に 0x0000 です。
+    - PAT の PID は常に 0x0000 です
+    - PID の一覧は T-REC-H.222.0 (P.20) Table 2-3 – PID table を参照してください
+        - Wowza で生成したパケットはPATから始まりますが、ffmpeg で生成したパケットは、0x47, 0x40, 0x11 から始まります。0x0010 〜 0x01FFE は特に用途が決まっていない PID です
 - payload_unit_start_indicator はパケットの種類と搭載しているペイロードの中身により 0 または 1 になります。
   このフラグは2つのシーンで異なる解釈がされます。かなり初心者殺しです。
     - パケットが PAT or PMT の場合で 1 なら payload の前に 1byte の pointer_field が挿入されています。
