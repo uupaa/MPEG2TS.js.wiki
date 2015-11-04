@@ -300,6 +300,11 @@ Access Unit Delimiter
 ## Filler Data
 データ量が少なすぎて規格の仕様を満たせない場合に挿入される無意味なデータです
 
+## marker_bit
+
+ビット列がスタートコード(0x000001等)と一致してしまうことを避けるために
+ガードコードとして挿入されます。marker_bit 自体は情報を持っていないため読み飛ばします。
+
 ## VCL NAL ユニットと 非VCL NAL ユニット
 - VCL NAL ユニットとは、nal_unit_type が 1 〜 5 のもので、VCL で生成された NAL ユニットを意味します
 - 非VCL NAL ユニットとは、SPS や PPS の事で、nal_unit_type が 6以上のものを意味します
