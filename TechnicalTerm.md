@@ -243,7 +243,9 @@ AVC には2つのフォーマットがある。１つが Byte Stream Format, も
     - `|00 00 00 10 | 16bytes の NALU | 00 00 00 04 | 4bytes の NALU | ... `
 - Byte stream format から NAL file format に変換することもできるが、スタートコード(00 00 00 01) を サイズ指定(00 00 00 nn) に単純置換するだけではダメで、色々とやる必要がある
 - NAL UNIT データには 0x000001 は現れない事になっている(emulation_prevention_three_byte) エスケープ文字
-    - 0x000001, 0x000002, 0x00000n を 0x00000301, 0x00000302, 0x0000030n にエンコードすることになっている。これを EBSP (Encapsulate Byte Sequence Payload)と呼ぶ。エスケープしない場合は RBSP(Raw Byte Sequence Payload) と呼ぶ。
+    - スタートコードと類似したパターンがスタートコード以外に現れないようにする必要がある
+        - 0x000000 〜 0x000003 を 0x00000300 〜 0x00000303 にエスケープする。これを EBSP (Encapsulate Byte Sequence Payload)と呼ぶ。
+        - エスケープしない場合は RBSP(Raw Byte Sequence Payload) と呼ぶ。
 
 NALU の構造
 
