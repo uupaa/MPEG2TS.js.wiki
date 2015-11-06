@@ -207,9 +207,9 @@ ISO/IEC では同じものを有料で販売している。
 ```
 Source   |       ↓ 映像ソース
 ---------|--------------------
-VCL      |       ↓ 符号化データ
+VCL      |       ↓ 符号化データ (Video Coding Layer)
 ---------|--------------------
-NAL      |       ↓ スタートコードの付与, バストストリームへの変換
+NAL      |       ↓ 1byteのスタートコードの付与, バイトストリームへの変換 (Network Abstraction Layer)
 ---------|--------------------
 MPEG2-TS |       ↓ 
 
@@ -232,8 +232,30 @@ RBSP の末尾に配置する詰め物です。
     - 2bit の隙間がある場合は、0b10      で埋める
     - 1bit の隙間がある場合は、0b1       で埋める
 
+## Byte stream format
+
+AVC には2つのフォーマットがある。１つが Byte Stream Format, もう一つが NAL File Format.
+
+- Byte Stream Format ( ITU-T Rec. H.264 | ISO/IEC 14496-10 Advanced Video Coding Annex.B ) は、スタートコード(0x00001) と NALU がセットになったフォーマットで、MPEG2TS に含まれる AVC はこのフォーマットを使ってパケタイズされている
+    - `|00 00 00 01 | NALU | 00 00 00 01 | NALU | ...`
+    - ネットワークトラブルでデータが欠損してもスタートコードが見つかればリカバーできるというメリットがある
+- NAL File Format は(RFC6184)サイズ情報と NALU がセットになったフォーマットで、MP4 で使われる形式
+    - `|00 00 00 10 | 16bytes の NALU | 00 00 00 04 | 4bytes の NALU | ... `
+- Byte stream format から NAL file format に変換することもできるが、スタートコード(00 00 00 01) を サイズ指定(00 00 00 nn) に単純置換するだけではダメで、色々とやる必要がある
+- NAL UNIT データには 0x000001 は現れない事になっている(emulation_prevention_three_byte) エスケープ文字
+    - 0x000001, 0x000002, 0x00000n を 0x00000301, 0x00000302, 0x0000030n にエンコードすることになっている。これを EBSP (Encapsulate Byte Sequence Payload)と呼ぶ。エスケープしない場合は RBSP(Raw Byte Sequence Payload) と呼ぶ。
+
+NALU の構造
+
+`| NALU header | EBSP |`
+
+EBSP は 
+
 ## NAL Unit
+
+Network Abstraction Layer(ネットワーク抽象レイヤ) は、NAL HEADER と RBSP(データ部分) で構成されるパケット情報
 - NAL Header + RBSP
+- VideoやAudio情報を保持しているNAL Unitは VCL NALユニットと呼び、メタデータをもったNAL Unitは非VCAL NALユニットとも呼ばれる。VCL NALユニットかどうかは、nal_unit_type で判別できる
 
 ## NAL Header
 
@@ -415,6 +437,10 @@ nal_unit( NumBytesInNALunit ) {                             Categories  Descript
 - SH (Sequence Header), 画像の開始点
 - MB (Macro Block), 4つの Y(輝度), 1つの Cb, 1つの Cr で構成される画素情報
 
+## MP4
+
+MP4 Box 構造のうち、ビデオとオーディオの切れ目を知るためには、「stsc」、「stco」の内容を参照しなければならない。デコーダは、さらに「stsz」の内容を参照し、この3つのBOX情報からフレームごとのデータの位置とサイズを知る。
+再生時にビデオとオーディオの同期を取るには「stts」を参照してビデオの各フレーム、オーディオフレーム(格納単位)ごとの再生時間、さらに再生すべき時刻を取得する。「stts」をうまく使うと、フレームごとに再生時間が異なるデータ、つまり可変フレームレートのデータ作成が可能になる。
 
 
 
