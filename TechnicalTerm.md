@@ -237,7 +237,14 @@ RBSP の末尾に配置する詰め物です。
 
 ## NAL Header
 
-- 長さは 1 byte, 先頭が 0 で、
+```
+|01122222|    bit index field
+|~       | -> 1   0     zero `0`
+| ~~     | -> 2   1     nal_ref_idc
+|   ~~~~~| -> 5   2     nal_unit_type
+```
+
+- 長さは 8bit, 先頭の1ビット目が 0 
 - nal_ref_idc (参照ピクチャとなるスライスが含まれているかどうか)
 - nal_unit_type (NAL Unit の type を示す識別子)
 
