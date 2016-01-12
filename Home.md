@@ -5,16 +5,16 @@ Byte stream format とは MPEG4-10 AVC(H.264) の規格書の Annex B で定義�
 *.ts ファイルに格納されている H.264 データを取り出し、MP4 ファイルを生成するには、以下の手順でデータ変換を行う必要があります
 
 1. fetch M3U8 file
-2. fetch *.ts file
-3. parse *.ts file ([M3U.js](https://github.com/uupaa/M3U.js)
-3. parse TSPacket  (MPEG2TS.parse)
-4. parse PESPacket (MPEG2TS.convertTSPacketToPESPacket)
-5. parse ByteStream (MPEG2TS.convertPESPacketToByteStream)
-6. parse NAL file format
-7. parse AUD, SPS, PPS, SEI, IDR, ...
-8. build AccessUnit
-9. Mux
-10. build mp4 file
+2. parse M3U8 file ([M3U.js](https://github.com/uupaa/M3U.js))
+3. fetch *.ts file
+4. parse TSPacket  (MPEG2TS.parse)
+5. parse PESPacket (MPEG2TS.convertTSPacketToPESPacket)
+6. parse ByteStream (MPEG2TS.convertPESPacketToByteStream)
+7. parse NAL file format
+8. parse AUD, SPS, PPS, SEI, IDR, ...
+9. build AccessUnit
+10. Mux
+11. build mp4 file
 
 
 ```js
