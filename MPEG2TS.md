@@ -9,9 +9,9 @@ To invoke more easily, [it can also be placed in global.MPEG2TS](https://github.
 
 ## API
 
-- [MPEG2TS.parse()](#mpeg2ts.parse)
-- [MPEG2TS.convertTSPacketToPESPacket()](#mpeg2ts.converttspackettopespacket)
-- [MPEG2TS.convertPESPacketToByteStream()](#mpeg2ts.convertpespackettobytestream)
+- [MPEG2TS.parse()](#mpeg2tsparse)
+- [MPEG2TS.convertTSPacketToPESPacket()](#mpeg2tsconverttspackettopespacket)
+- [MPEG2TS.convertPESPacketToByteStream()](#mpeg2tsconvertpespackettobytestream)
 
 ## MPEG2TS.parse
 
@@ -23,12 +23,12 @@ MPEG2TS.parse(**source**:Uint8Array, **cursor**:UINT32 = 0):MPEG2TSPacketObject 
 |---------------------------------------|-----------------------|
 | **PAT.NET_PID**:UINT16Array = []      | Network PID の値です  |
 | **PAT.PMT_PID**:UINT16Array = []      | PMT PID の値です      |
-| **PMT.VIDEO_STREAM_PID**:UINT16 = 0   | VideoStream PID の値です。大抵は 256 です |
-| **PMT.AUDIO_STREAM_PID**:UINT16 = 0   | AudioStream PID の値です。大抵は 257 です |
-| **PMT.META_STREAM_PID**:UINT16 = 0    | MetaStream PID の値です。あまり重要ではありません |
+| **PMT.VIDEO_STREAM_PID**:UINT16 = 0   | VideoStream PID の値です |
+| **PMT.AUDIO_STREAM_PID**:UINT16 = 0   | AudioStream PID の値です |
+| **PMT.META_STREAM_PID**:UINT16 = 0    | MetaStream PID の値です |
 | **PMT.VIDEO_CODEC**:String = ""       | VideoCodec を示す文字列です |
 | **PMT.AUDIO_CODEC**:String = ""       | AudioCodec を示す文字列です |
-| **PMT.DESCRIPTOR**:StringArray = []   | 各種 Descriptor の値です。あまり重要ではありません |
+| **PMT.DESCRIPTOR**:StringArray = []   | 各種 Descriptor の値です |
 | **VIDEO_TS_PACKET**:Uint8ArrayArray = [] | TSPacket 化された VideoStream です |
 | **AUDIO_TS_PACKET**:Uint8ArrayArray = [] | TSPacket 化された AudioStream です |
 | **VIDEO_COUNTER**:Uint4Array = []     | Videoの巡回カウンターの値(0〜15)です |
