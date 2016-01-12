@@ -65,7 +65,7 @@ Pack       | SH1 | PKH1 | Some Packets          | PKH2 | .... | ...
 - これは人間が音のずれに対してより敏感なためです
 
 
-# MPEG2-TS
+# MPEG-2 TS/PS
 
 ## MPEG-2 PS
 
