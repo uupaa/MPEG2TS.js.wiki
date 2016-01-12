@@ -48,7 +48,7 @@ var videoByteStream     = MPEG2TS.convertPESPacketToByteStream(videoPESPacket);
 
 MPEG2TS.convertTSPacketToPESPacket(**packet**:MPEG2TSPacketUint8ArrayArray):MPEG2TSPESPacketObjectArray は、TS Packet を PES Packet に変換します。
 
-## MPEG2TS.convertTSPacketToPESPacket
+## MPEG2TS.convertPESPacketToByteStream
 
 MPEG2TS.convertPESPacketToByteStream(**packet**:MPEG2PESPacketObjectArray):ByteStreamUint8Array は、PES Packet を ByteStream に変換します。
 
