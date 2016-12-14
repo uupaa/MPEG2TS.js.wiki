@@ -33,8 +33,8 @@ MPEG2TS.parse(**source**:Uint8Array, **cursor**:UINT32 = 0):MPEG2TSPacketObject 
 | **AUDIO_TS_PACKET**:Uint8ArrayArray = [] | TSPacket 化された AudioStream です |
 | **VIDEO_COUNTER**:Uint4Array = []     | Videoの巡回カウンターの値(0〜15)です |
 | **AUDIO_COUNTER**:Uint4Array = []     | Audioの巡回カウンターの値(0〜15)です |
+| **VIDEO_PCR**:NumberArray = []        | payload_unit_start_indicator = 1 のパケットの PCR の配列です |
 
-PCR, OPCR は実装中です。
 
 ```js
 var u8a                 = new Uint8Array(arrayBuffer);
